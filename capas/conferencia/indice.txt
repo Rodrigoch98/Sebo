@@ -1,23 +1,23 @@
-Folhas geradas em 2026-12-15 15:54
+Folhas geradas em 2026-12-15 16:11
 
 == capas ==
-001  fundo removido    box-machado-de-assis-colecao-completa  fundo liso removido, chão e sombra tirados · ampliada de 497x583
+001  fundo removido    box-machado-de-assis-colecao-completa  fundo liso removido, chão e sombra tirados · ampliada de 495x581
 002  fundo removido    box-trilogia-tempest-julie-cross  fundo liso removido, chão e sombra tirados · versão maior
 003  fundo removido    box-trilogia-os-tons-de-magia-v-e-schwab  fundo liso removido, chão e sombra tirados · versão maior
-004  fundo removido    box-princesa-das-cinzas-laura-sebastian  fundo liso removido, chão e sombra tirados · ampliada de 267x384
-005  fundo removido    box-sombra-e-ossos-leigh-bardugo-grishaverso  fundo liso removido, chão e sombra tirados · ampliada de 389x691
+004  fundo removido    box-princesa-das-cinzas-laura-sebastian  fundo liso removido, chão e sombra tirados · ampliada de 263x383
+005  fundo removido    box-sombra-e-ossos-leigh-bardugo-grishaverso  fundo liso removido, chão e sombra tirados · ampliada de 388x690
 006  fundo removido    box-a-saga-dos-corvos-maggie-stiefvater-4-livros  fundo removido (contorno do objeto) · versão maior
 007  fundo removido    box-cronicas-de-artur-bernard-cornwell  fundo liso removido, chão e sombra tirados · versão maior
 008  fundo removido    box-sherlock-holmes-obra-completa-4-volumes  fundo liso removido, chão e sombra tirados · versão maior
-009  fundo removido    box-tetralogia-angelica-eduardo-spohr-ed-10-anos  fundo liso removido, chão e sombra tirados · ampliada de 252x314
-010  fundo removido    box-jules-verne-4-viagens-extraordinarias-capa-dura  fundo liso removido, chão e sombra tirados · ampliada de 301x392
+009  fundo removido    box-tetralogia-angelica-eduardo-spohr-ed-10-anos  fundo liso removido, chão e sombra tirados · ampliada de 249x314
+010  fundo removido    box-jules-verne-4-viagens-extraordinarias-capa-dura  fundo liso removido, chão e sombra tirados · ampliada de 299x391
 011  fundo removido    box-segunda-guerra-mundial-3-livros  fundo liso removido, chão e sombra tirados · versão maior
 012  fundo removido    box-trilogia-dos-principes-elizabeth-hoyt  fundo removido (contorno do objeto) · versão maior
-013  fundo removido    box-acotar-corte-de-espinhos-e-rosas-4-livros  fundo liso removido, chão e sombra tirados · ampliada de 395x514
+013  fundo removido    box-acotar-corte-de-espinhos-e-rosas-4-livros  fundo liso removido, chão e sombra tirados · ampliada de 393x512
 014  capa              corte-de-chamas-prateadas-sarah-j-maas-acotar-5  capa · ampliada de 300x446
-015  fundo removido    box-o-povo-do-ar-holly-black-4-livros  fundo liso removido, chão e sombra tirados · ampliada de 480x405
+015  fundo removido    box-o-povo-do-ar-holly-black-4-livros  fundo liso removido, chão e sombra tirados · ampliada de 478x403
 016  capa              como-o-rei-de-elfhame-aprendeu-a-odiar-historias-holly-black-luxo  capa · ampliada de 300x447
-017  fundo removido    box-legend-marie-lu-trilogia-completa  fundo liso removido, chão e sombra tirados · ampliada de 306x522
+017  fundo removido    box-legend-marie-lu-trilogia-completa  fundo liso removido, chão e sombra tirados · ampliada de 304x521
 018  capa              rebel-marie-lu-legend-4  capa · ampliada de 331x500
 019  capa              a-descoberta-das-bruxas-deborah-harkness  capa endireitada (fundo e sombra removidos) · ampliada de 294x433
 020  capa              sombra-da-noite-deborah-harkness  capa endireitada (fundo e sombra removidos) · ampliada de 297x437
@@ -116,8 +116,8 @@ Folhas geradas em 2026-12-15 15:54
 113  capa              jogo-de-espelhos-cara-delevingne  capa · ampliada de 348x500
 114  capa              o-morro-dos-ventos-uivantes-emily-bronte-capa-dura  capa endireitada (fundo e sombra removidos (por cor)) · ampliada de 412x630
 115  capa              dracula-bram-stoker-first-edition-darkside  capa endireitada (fundo e sombra removidos) · versão maior
-116  fundo removido    box-magisterium-holly-black-e-cassandra-clare  fundo liso removido, chão e sombra tirados · ampliada de 520x429
-117  fundo removido    box-hp-guia-cinema-4-livros-capa-dura  fundo liso removido, chão e sombra tirados · ampliada de 359x555
+116  fundo removido    box-magisterium-holly-black-e-cassandra-clare  fundo liso removido, chão e sombra tirados · ampliada de 518x427
+117  fundo removido    box-hp-guia-cinema-4-livros-capa-dura  fundo liso removido, chão e sombra tirados · ampliada de 355x554
 118  capa              o-diario-de-anne-frank  capa endireitada (fundo e sombra removidos (por cor)) · versão maior
 119  capa              til-jose-de-alencar-capa-dura  capa endireitada (livro na foto) · ampliada de 422x623
 120  capa              contos-novos-mario-de-andrade-capa-dura  capa endireitada (livro na foto) · ampliada de 427x634
@@ -198,7 +198,7 @@ Folhas geradas em 2026-12-15 15:54
 195  capa              a-casa-de-hades-rick-riordan  capa · ampliada de 243x349
 196  capa              o-sangue-do-olimpo-rick-riordan  capa · ampliada de 235x348
 197  capa              os-diarios-do-semideus-rick-riordan  capa · ampliada de 243x340
-198  fundo removido    box-colecao-os-herois-do-olimpo-rick-riordan  fundo liso removido, chão e sombra tirados · ampliada de 222x272
+198  fundo removido    box-colecao-os-herois-do-olimpo-rick-riordan  fundo liso removido, chão e sombra tirados · ampliada de 219x271
 199  capa              a-piramide-vermelha-rick-riordan  capa · ampliada de 243x349
 200  capa              o-trono-de-fogo-rick-riordan  capa · ampliada de 243x349
 201  capa              a-sombra-da-serpente-rick-riordan  capa · ampliada de 243x349
@@ -252,12 +252,12 @@ Folhas geradas em 2026-12-15 15:54
 249  capa              os-filhos-de-hurin  capa
 250  capa              contos-inacabados-de-numenor-e-da-terra-media  capa
 251  capa              a-natureza-da-terra-media  capa
-252  fundo removido    box-trilogia-o-senhor-dos-aneis-harpercollins  fundo liso removido, chão e sombra tirados · ampliada de 308x497
+252  fundo removido    box-trilogia-o-senhor-dos-aneis-harpercollins  fundo liso removido, chão e sombra tirados · ampliada de 306x496
 253  capa              jogos-vorazes-suzanne-collins  capa endireitada (fundo e sombra removidos (por cor))
 254  capa              em-chamas-suzanne-collins  capa
 255  capa              a-esperanca-suzanne-collins  capa
 256  capa              a-cantiga-dos-passaros-e-das-serpentes-suzanne-collins  capa · ampliada de 331x500
-257  fundo removido    box-jogos-vorazes-trilogia-caixa-preta-suzanne-collins  fundo liso removido, chão e sombra tirados · ampliada de 348x501
+257  fundo removido    box-jogos-vorazes-trilogia-caixa-preta-suzanne-collins  fundo liso removido, chão e sombra tirados · ampliada de 346x500
 258  fundo removido    box-colecao-jogos-vorazes-suzanne-collins  fundo escuro removido (caixa clara) · ampliada de 489x659
 259  capa              o-jogo-do-infinito-a-doutrina-da-morte  capa
 260  capa              regras-do-jogo-a-doutrina-da-morte  capa
@@ -296,13 +296,13 @@ Folhas geradas em 2026-12-15 15:54
 293  capa              assassinato-no-beco-agatha-christie  capa
 294  capa              aventura-em-bagda-agatha-christie  capa
 295  capa              detetive-parker-pyne-agatha-christie  capa · ampliada de 129x200
-296  fundo removido    box-agatha-christie-1-harpercollins  fundo liso removido, chão e sombra tirados · ampliada de 375x497
+296  fundo removido    box-agatha-christie-1-harpercollins  fundo liso removido, chão e sombra tirados · ampliada de 372x496
 297  fundo removido    box-agatha-christie-2-harpercollins  fundo liso removido, chão e sombra tirados
 298  fundo removido    box-agatha-christie-3-harpercollins  fundo liso removido, chão e sombra tirados
-299  fundo removido    box-agatha-christie-4-harpercollins  fundo liso removido, chão e sombra tirados · ampliada de 444x492
-300  fundo removido    box-agatha-christie-5-harpercollins  fundo liso removido, chão e sombra tirados · ampliada de 426x517
-301  fundo removido    box-agatha-christie-6-harpercollins  fundo liso removido, chão e sombra tirados · ampliada de 419x510
-302  fundo removido    box-agatha-christie-7-harpercollins  fundo liso removido, chão e sombra tirados · ampliada de 382x501
+299  fundo removido    box-agatha-christie-4-harpercollins  fundo liso removido, chão e sombra tirados · ampliada de 441x491
+300  fundo removido    box-agatha-christie-5-harpercollins  fundo liso removido, chão e sombra tirados · ampliada de 424x517
+301  fundo removido    box-agatha-christie-6-harpercollins  fundo liso removido, chão e sombra tirados · ampliada de 417x507
+302  fundo removido    box-agatha-christie-7-harpercollins  fundo liso removido, chão e sombra tirados · ampliada de 366x500
 303  fundo removido    box-agatha-christie-8-harpercollins  fundo liso removido, chão e sombra tirados · ampliada de 381x519
 304  fundo removido    box-agatha-christie-9-harpercollins  fundo liso removido, chão e sombra tirados
 305  capa              mau-comeco-desventuras-em-serie  capa · ampliada de 437x650
@@ -318,7 +318,7 @@ Folhas geradas em 2026-12-15 15:54
 315  capa              a-gruta-gorgonea-desventuras-em-serie  capa · ampliada de 437x650
 316  capa              o-penultimo-perigo-desventuras-em-serie  capa · ampliada de 440x650
 317  capa              o-fim-desventuras-em-serie  capa · ampliada de 436x650
-318  fundo removido    box-colecao-desventuras-em-serie-13-livros-lemony-snicket  fundo removido (contorno do objeto) · ampliada de 308x338
+318  fundo removido    box-colecao-desventuras-em-serie-13-livros-lemony-snicket  fundo removido (contorno do objeto) · ampliada de 307x338
 319  capa              o-ultimo-desejo-the-witcher  capa · ampliada de 333x500
 320  capa              a-espada-do-destino-the-witcher  capa · ampliada de 335x500
 321  capa              o-sangue-dos-elfos-the-witcher  capa · ampliada de 334x500
@@ -327,14 +327,14 @@ Folhas geradas em 2026-12-15 15:54
 324  capa              a-torre-da-andorinha-the-witcher  capa · ampliada de 336x500
 325  capa              a-senhora-do-lago-the-witcher  capa · ampliada de 332x500
 326  capa              tempo-de-tempestade-the-witcher  capa endireitada (fundo e sombra removidos (por cor)) · ampliada de 328x494
-327  fundo removido    box-saga-completa-the-witcher-8-livros-andrzej-sapkowski  fundo liso removido, chão e sombra tirados · ampliada de 386x442
+327  fundo removido    box-saga-completa-the-witcher-8-livros-andrzej-sapkowski  fundo liso removido, chão e sombra tirados · ampliada de 384x441
 328  capa              cidade-dos-ossos-cassandra-clare-os-instrumentos-mortais  capa · ampliada de 200x297
 329  capa              cidade-das-cinzas-cassandra-clare-os-instrumentos-mortais  capa · ampliada de 200x296
 330  capa              cidade-de-vidro-cassandra-clare-os-instrumentos-mortais  capa · ampliada de 200x305
 331  capa              cidade-dos-anjos-caidos-cassandra-clare-os-instrumentos-mortais  capa · ampliada de 200x298
 332  capa              cidade-das-almas-perdidas-cassandra-clare-os-instrumentos-mortais  capa · ampliada de 200x297
 333  capa              cidade-do-fogo-celestial-cassandra-clare-os-instrumentos-mortais  capa · ampliada de 200x297
-334  fundo removido    box-colecao-os-instrumentos-mortais-cassandra-clare  fundo liso removido, chão e sombra tirados · ampliada de 208x175
+334  fundo removido    box-colecao-os-instrumentos-mortais-cassandra-clare  fundo liso removido, chão e sombra tirados · ampliada de 207x173
 335  não baixou        anjo-mecanico-cassandra-clare-as-pecas-infernais  HTTP Error 404: Not Found
 336  capa              principe-mecanico-cassandra-clare-as-pecas-infernais  capa · ampliada de 200x297
 337  não baixou        princesa-mecanica-cassandra-clare-as-pecas-infernais  HTTP Error 404: Not Found
@@ -362,7 +362,7 @@ Folhas geradas em 2026-12-15 15:54
 359  capa              vida-e-morte-crepusculo-reimaginado  capa · ampliada de 300x432
 360  capa              muito-mais-que-5inco-minutos  capa · ampliada de 452x650
 361  capa              ta-gravando-e-agora  capa · ampliada de 442x650
-362  fundo removido    box-o-essencial-da-mitologia-hunter-books  fundo liso removido, chão e sombra tirados · ampliada de 297x461
+362  fundo removido    box-o-essencial-da-mitologia-hunter-books  fundo liso removido, chão e sombra tirados · ampliada de 293x461
 363  capa              a-saga-dos-corvos-opala  capa · ampliada de 200x306
 364  capa              corte-de-gelo-e-estrelas-acotar-novela  capa · ampliada de 300x456
 
