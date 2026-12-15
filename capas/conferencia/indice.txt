@@ -1,4 +1,4 @@
-Folhas geradas em 2026-12-15 15:43
+Folhas geradas em 2026-12-15 15:48
 
 == capas ==
 001  fundo removido    box-machado-de-assis-colecao-completa  fundo liso removido, chão e sombra tirados · ampliada de 497x583
@@ -258,7 +258,7 @@ Folhas geradas em 2026-12-15 15:43
 255  capa              a-esperanca-suzanne-collins  capa
 256  capa              a-cantiga-dos-passaros-e-das-serpentes-suzanne-collins  capa · ampliada de 331x500
 257  fundo removido    box-jogos-vorazes-trilogia-caixa-preta-suzanne-collins  fundo liso removido, chão e sombra tirados · ampliada de 348x501
-258  fundo removido    box-colecao-jogos-vorazes-suzanne-collins  fundo liso removido, chão e sombra tirados
+258  fundo removido    box-colecao-jogos-vorazes-suzanne-collins  fundo escuro removido (caixa clara) · ampliada de 489x659
 259  capa              o-jogo-do-infinito-a-doutrina-da-morte  capa
 260  capa              regras-do-jogo-a-doutrina-da-morte  capa
 261  capa              a-ultima-fase-a-doutrina-da-morte  capa · ampliada de 334x500
