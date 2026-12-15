@@ -271,7 +271,7 @@ img{max-width:100%;display:block}
   text-wrap:pretty;min-height:2.4em}
 .ca{font-size:.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cf{margin-top:auto;padding-top:.5rem;display:flex;align-items:flex-end;justify-content:space-between;gap:.4rem}
-.pr .was{font-size:.7rem;color:var(--faint);text-decoration:line-through;line-height:1.2}
+.pr .was{font-size:.68rem;color:var(--faint);line-height:1.2}
 .pr .now{font-family:var(--disp);font-size:1.22rem;font-weight:700;letter-spacing:-.02em;line-height:1.1}
 .pr .off{display:inline-block;margin-left:.3rem;font-size:.65rem;font-weight:800;color:var(--green);
   background:var(--green-soft);padding:.1rem .35rem;border-radius:5px;vertical-align:middle}
@@ -353,7 +353,7 @@ img{max-width:100%;display:block}
 .m-author{font-size:.9rem;color:var(--muted);margin-top:.25rem}
 .m-price{margin:1.1rem 0;padding:1rem 1.1rem;border-radius:var(--r-m);background:var(--gold-soft);
   border:1px solid var(--gold-ring)}
-.m-price .was{font-size:.82rem;color:var(--muted);text-decoration:line-through}
+.m-price .was{font-size:.82rem;color:var(--muted)}
 .m-price .row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.15rem}
 .m-price .now{font-family:var(--disp);font-size:2.1rem;font-weight:700;letter-spacing:-.03em;line-height:1}
 .m-price .off{font-size:.76rem;font-weight:800;color:#fff;background:var(--green);padding:.22rem .5rem;border-radius:7px}
@@ -680,7 +680,7 @@ body.has-bar .main{padding-bottom:6.5rem}
       <div class="hero-in">
         <span class="pill"><svg width="13" height="13"><use href="#i-sparkle"/></svg> Desapego de acervo pessoal</span>
         <h1>Minha biblioteca inteira, <em>com preço de desapego</em>.</h1>
-        <p>São livros que li e guardei com cuidado, a maioria em estado de novo, saindo por cerca de um terço do preço de livraria. Monte sua seleção com quantos quiser, reserve no seu nome e receba aqui na empresa.</p>
+        <p>São livros que li e guardei com cuidado, a maioria em estado de novo, saindo por cerca de um terço do preço do livro novo. Monte sua seleção com quantos quiser, reserve no seu nome e receba aqui na empresa.</p>
         <div class="hero-cta">
           <a href="#acervo" class="btn btn-gold"><svg width="17" height="17"><use href="#i-book"/></svg> Explorar o acervo</a>
           <button class="btn btn-ghost-l" onclick="App.setQuick('kit')"><svg width="17" height="17"><use href="#i-layers"/></svg> Kits e coleções</button>
@@ -699,7 +699,7 @@ body.has-bar .main{padding-bottom:6.5rem}
 </header>
 
 <section class="trust">
-  <div class="tr-i"><svg><use href="#i-tag"/></svg><div><b>Preço de desapego, de verdade</b><span>Tabela refeita sobre o preço de livraria de hoje.</span></div></div>
+  <div class="tr-i"><svg><use href="#i-tag"/></svg><div><b>Preço de desapego, de verdade</b><span>Cada anúncio mostra o preço de referência do livro novo, para você comparar.</span></div></div>
   <div class="tr-i"><svg><use href="#i-shield"/></svg><div><b>Estado descrito sem enfeite</b><span>Cada anúncio diz exatamente como o livro está.</span></div></div>
   <div class="tr-i"><svg><use href="#i-truck"/></svg><div><b>Entrega aqui na empresa</b><span>Na portaria ou direto com você, como for mais prático.</span></div></div>
   <div class="tr-i"><svg><use href="#i-camera"/></svg><div><b>Foto real antes de fechar</b><span>Peça pelo WhatsApp e eu mando na hora.</span></div></div>
@@ -803,7 +803,7 @@ body.has-bar .main{padding-bottom:6.5rem}
   <button class="btn btn-gold" onclick="App.openCart()"><svg width="16" height="16"><use href="#i-cart"/></svg> Ver seleção</button>
 </div>
 
-<button class="top" id="top" onclick="scrollTo({top:0,behavior:'smooth'})" aria-label="Voltar ao topo"><svg width="18" height="18"><use href="#i-up"/></svg></button>
+<button class="top" id="top" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Voltar ao topo"><svg width="18" height="18"><use href="#i-up"/></svg></button>
 <div class="toasts" id="toasts" aria-live="polite"></div>
 <div class="ov" id="ov" onclick="App.closeAll()"></div>
 
@@ -1007,7 +1007,7 @@ const App = {
       { k: 'kit', l: 'Kits e coleções', i: 'i-layers', c: 'wine', n: live.filter(b => b.badge === 'kit').length },
       { k: 'novo', l: 'Como novo', i: 'i-star', c: 'green', n: live.filter(b => b.cond === 'novo').length },
       { k: 'cheap', l: 'Até R$ 20', i: 'i-tag', c: 'gold', n: live.filter(b => b.v <= 20).length },
-      { k: 'off', l: '70% off ou mais', i: 'i-sparkle', c: 'gold', n: live.filter(b => offOf(b) >= 70).length },
+      { k: 'off', l: '70% abaixo do novo', i: 'i-sparkle', c: 'gold', n: live.filter(b => offOf(b) >= 70).length },
       { k: 'fav', l: 'Favoritos', i: 'i-heart', c: 'wine', n: 0 }
     ];
     $('#quickChips').innerHTML = QUICK.map(x =>
@@ -1099,13 +1099,21 @@ const App = {
     $('#hsKits').textContent = livre.filter(b => b.badge === 'kit').length;
   },
 
-  /* vitrine do topo: as coleções com foto, uma por saga, a mais completa no
-     meio. Para escolher a dedo, preencha "destaques" em acervo.js. */
+  /* vitrine do topo: cinco boxes com foto, um por saga, sorteados a cada
+     vez que a página abre (antes eram sempre os cinco mais caros). O
+     sorteio vale até recarregar: a vitrine não troca sozinha enquanto a
+     pessoa olha. Para fixar algum, preencha "destaques" em acervo.js: os
+     fixos entram primeiro e o sorteio completa o resto. */
   heroShelf() {
     const box = $('#heroShelf'); if (!box) return;
     const ok = b => b && b.st === 'livre' && (b.img || (b.parts && b.parts.length));
     const fixos = (CFG.destaques || []).map(s => BY[s]).filter(ok);
-    const auto = BOOKS.filter(b => ok(b) && b.badge === 'kit' && b.img).sort((a, b) => b.v - a.v);
+    if (!this._sorteio) this._sorteio = new Map();
+    const sorte = b => {
+      if (!this._sorteio.has(b.slug)) this._sorteio.set(b.slug, Math.random());
+      return this._sorteio.get(b.slug);
+    };
+    const auto = BOOKS.filter(b => ok(b) && b.badge === 'kit' && b.img).sort((a, b) => sorte(a) - sorte(b));
     const out = [], sagas = new Set();
     fixos.concat(auto).forEach(b => {
       if (out.length >= 5 || out.includes(b) || (b.sg && sagas.has(b.sg))) return;
@@ -1219,7 +1227,7 @@ const App = {
     <p class="ca">${esc(b.author || COND[b.cond].t)}</p>
     <div class="cf">
       <div class="pr">
-        ${b.op && !b.s ? `<div class="was">${money2(b.op)}</div>` : ''}
+        ${b.op && !b.s ? `<div class="was">novo ${money2(b.op)}</div>` : ''}
         <div class="now">${money(b.v)}${off && !b.s ? `<span class="off">-${off}%</span>` : ''}</div>
       </div>
       ${b.s ? '' : preso
@@ -1309,7 +1317,7 @@ const App = {
     $('#mbarTot').textContent = money(tot);
     $('#mbarN').textContent = items.length + (items.length === 1 ? ' livro escolhido' : ' livros escolhidos');
     $('#cartTot').textContent = money(tot);
-    $('#cartSave').textContent = was > tot ? `Você economiza ${money(was - tot)} em relação ao preço de livraria.` : '';
+    $('#cartSave').textContent = was > tot ? `Novos, estes livros somariam cerca de ${money(was)}: você economiza ${money(was - tot)}.` : '';
     $('#cartFoot').hidden = !items.length;
     const onLine = Loja.modo === 'online';
     $('#cartGo').innerHTML = icon('i-wa', 18) + (onLine ? ' Reservar e falar no WhatsApp' : ' Enviar lista no WhatsApp');
@@ -1464,8 +1472,8 @@ const App = {
       : b.meu ? '<p class="hint" style="color:#2e7d4f"><b>Está separado no seu nome.</b></p>'
       : '<p class="hint">Preço de desapego · pagamento por Pix ou dinheiro · entrega combinada no trabalho</p>';
     $('#bPrice').innerHTML =
-      (b.op && !b.s ? '<div class="was">de ' + money2(b.op) + ' novo hoje</div>' : '')
-      + '<div class="row"><span class="now">' + money(b.v) + '</span>' + (off && !b.s ? '<span class="off">' + off + '% OFF</span>' : '') + '</div>'
+      (b.op && !b.s ? '<div class="was">Preço de referência do livro novo: ' + money2(b.op) + '</div>' : '')
+      + '<div class="row"><span class="now">' + money(b.v) + '</span>' + (off && !b.s ? '<span class="off">' + off + '% abaixo do novo</span>' : '') + '</div>'
       + aviso;
     const livre = b.st === 'livre' || b.meu;
     const bt = $('#bBuy');

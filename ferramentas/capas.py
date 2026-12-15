@@ -27,7 +27,7 @@ Se a IA discordar demais do recorte por cor, ou não puder ser instalada, o
 robô segue só com o recorte por cor e uma limpeza de sombra por cor e
 textura. Nada disso muda o site: só a qualidade da cópia em capas/.
 
-Papel de cada imagem (versão 5):
+Papel de cada imagem (versão 6):
   • livro avulso: a capa sai RETA e ocupa o quadro inteiro, como uma capa
     escaneada. Foto de livro em 3D, em pé, com lombada, páginas, sombra ou
     fundo branco vira só a frente da capa, cortada rente: o topo e a base
@@ -37,11 +37,15 @@ Papel de cada imagem (versão 5):
     no chão, também vira capa reta; só quando o quadro achado tem borda de
     verdade na foto, para nunca mexer numa capa de desenho branco. Se não
     der para achar a frente com segurança, a imagem fica como veio;
-  • box (campo `box`): a caixa sai recortada, sem fundo, sem a sombra, sem o
-    "chão" e sem o fiapo de sombra (branco, cinza ou preto) que sobrava
-    embaixo dela. Caixa com livros abertos em leque: sai só o fundo, o vão
-    entre eles fica vazio. Frente chapada de caixa branca (só o emblema no
-    branco) fica como veio. Recorte pequeno ampliado ganha contorno liso;
+  • box (campo `box`): a caixa sai recortada pelo fundo liso da loja (o
+    degradê e a sombra suave saem, a lombada branca com borda fica), sem a
+    sombra cinza no chão, sem reflexo, sem o fiapo embaixo dela e sem o
+    contorno claro que o fundo branco deixava na borda. Caixa clara
+    fotografada sobre pano ou mesa escura sai pela claridade. Caixa com
+    livros abertos em leque: sai só o fundo, o vão entre eles fica vazio.
+    Frente chapada de caixa branca (só o emblema no branco) sai inteira,
+    como um retângulo de pé. A foto original de cada box fica guardada em
+    capas/originais/ (só para conferir o recorte; o site não usa);
   • coleção: as imagens dos volumes são tratadas como avulsos.
 
 Qualidade: antes de tratar, o robô tenta a versão maior da MESMA imagem
@@ -74,11 +78,13 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from scipy import ndimage
 
-VERSAO = 5                  # mude para reprocessar tudo depois de alterar o tratamento
+VERSAO = 6                  # mude para reprocessar tudo depois de alterar o tratamento
                             # 3: sombra original tirada, moldura branca cortada, IA de recorte
                             # 4: avulso vira capa reta, box sem chão, versão maior da imagem
                             # 5: lombada sai pela dobra, livro de estúdio (degradê, reflexo),
                             #    proporção de capa, box sem casco nem fiapo, borda lisa
+                            # 6: box pelo fundo liso (lombada branca fica), sem sombra cinza
+                            #    no chão nem halo claro; frente chapada de box vira recorte
 FORMATO = "webp"            # "webp" ou "png"
 LADO_MAX = 900              # maior lado da imagem guardada, em pixels
 LADO_MIN = 720              # imagem menor que isso é ampliada (com reforço de nitidez)
@@ -412,8 +418,13 @@ def _so_ia(rgba, cru=False):
     # a máscara precisa cobrir quase tudo que não é fundo claro: se ela
     # ficou só com a lombada de uma caixa branca, a IA errou
     rgb = a[..., :3].astype(np.int16)
-    escuro = rgb.min(axis=2) < 225
-    if escuro.sum() and (mf & escuro).sum() / escuro.sum() < 0.7:
+    if np.median(_anel(rgb).max(axis=1)) < 110:
+        # fundo escuro (pano, mesa preta) com caixa clara: o que conta é o
+        # que é claro, e o fundo escuro fica de fora
+        alvo = rgb.min(axis=2) >= 150
+    else:
+        alvo = rgb.min(axis=2) < 225
+    if alvo.sum() and (mf & alvo).sum() / alvo.sum() < 0.7:
         return None
     alfa = np.where(ndimage.binary_dilation(mf, iterations=2), ml * 255, 0).astype(np.uint8)
     if cru:
@@ -1018,9 +1029,51 @@ def _recorte_suave(rgb):
     # recortar; quem chama mantém a imagem como veio.
     if obj.sum() < 0.7 * _casco_de(obj).sum():
         return "frente"
+    # 1 px para dentro: some o halo claro do fundo em volta da caixa
+    obj = ndimage.binary_erosion(obj, iterations=1)
     suave = ndimage.gaussian_filter(obj.astype(np.float32), 0.7)
     return (np.clip((suave - 0.5) * 2.2 + 0.5, 0, 1) * 255).astype(np.uint8)
 
+
+def _caixa_clara_no_escuro(rgb):
+    """Caixa clara fotografada sobre fundo escuro (pano, mesa preta): a IA
+    costuma ficar só com o desenho da frente, então o recorte é pela
+    claridade. Só aceita um objeto inteiro e convexo (a caixa)."""
+    lum = rgb.mean(axis=2)
+    l0 = float(np.median(_anel(rgb).mean(axis=1)))
+    if l0 > 90:
+        return None
+    obj = ndimage.binary_opening(lum > l0 + 70, iterations=2)
+    obj = _pecas(obj, 0.15)
+    obj = ndimage.binary_fill_holes(obj)
+    if not (0.12 <= obj.mean() <= 0.92):
+        return None
+    casco = _casco_de(obj)
+    if obj.sum() < 0.95 * casco.sum():
+        return None
+    obj = ndimage.binary_erosion(casco, iterations=1)
+    suave = ndimage.gaussian_filter(obj.astype(np.float32), 0.7)
+    return (np.clip((suave - 0.5) * 2.2 + 0.5, 0, 1) * 255).astype(np.uint8)
+
+
+def _sem_halo(rgb, alfa):
+    """Borda do recorte sem a cor do fundo. Na foto de loja a borda da
+    caixa vem misturada com o branco (2 ou 3 px numa imagem ampliada); esses
+    pixels, e os meio transparentes, ganham a cor do pixel limpo mais
+    próximo, de dentro do objeto. Só troca o que está mais claro que o
+    vizinho de dentro: uma caixa branca não perde a própria borda."""
+    cheio = alfa >= 250
+    b = max(2, round(max(alfa.shape) / 300))
+    dentro = ndimage.binary_erosion(cheio, iterations=b)
+    if dentro.sum() < 100:
+        return rgb
+    _, (iy, ix) = ndimage.distance_transform_edt(~dentro, return_indices=True)
+    lum = rgb.astype(np.int16).sum(axis=2) / 3
+    borda = (alfa > 0) & ~dentro
+    troca = borda & (lum > lum[iy, ix] + 25)
+    out = rgb.copy()
+    out[troca] = rgb[iy[troca], ix[troca]]
+    return out
 
 def _sem_fiapo(rgb, alfa):
     """Caixa: tira o fiapo de chão ou de sombra que sobrou embaixo dela
@@ -1051,13 +1104,59 @@ def _sem_fiapo(rgb, alfa):
     linhas = np.arange(m.shape[0])[:, None]
     f = rgb.astype(np.float32)
     cro = f.max(axis=2) - f.min(axis=2)
-    cor_de_chao = (cro <= 30) | (alfa < 200)
+    lum = f.mean(axis=2)
+    cor_de_chao = (cro <= 30) | (alfa < 200) | (lum >= 170)    # sem cor, meio transparente ou reflexo claro
     tira = (alfa > 0) & ~aberta & (linhas > base[None, :] + 1) & (linhas >= y1 - 0.25 * h) & cor_de_chao
     if not tira.any():
         return alfa
     novo = alfa.copy()
     novo[ndimage.binary_dilation(tira, iterations=1) & ~aberta] = 0
     return novo
+
+
+def _sem_sombra_caixa(rgb, alfa):
+    """Sombra que a caixa projeta no chão: cinza liso, sem cor, que vai
+    clareando até o fundo. Sai a parte dela que fica ABAIXO da caixa (em
+    cada coluna, abaixo do último pixel que é caixa de verdade: desenho,
+    cor, letra, preto) e que encosta no vazio de fora. Coluna sem nada da
+    caixa (a sombra que escapa de lado) sai inteira. Preto não entra (lombada
+    e caixa pretas ficam) e o branco quase puro também não (caixa branca)."""
+    m = alfa >= 128
+    cx = _caixa(m)
+    if cx is None:
+        return alfa
+    x0, y0, x1, y1 = cx
+    h = y1 - y0
+    f = rgb.astype(np.float32)
+    lum = f.mean(axis=2)
+    cro = f.max(axis=2) - f.min(axis=2)
+    ls = ndimage.gaussian_filter(lum, 1.0)
+    g = np.hypot(ndimage.sobel(ls, 1), ndimage.sobel(ls, 0)) / 8
+    linhas = np.arange(m.shape[0])[:, None]
+    sombra = m & (cro <= 24) & (lum >= 80) & (lum <= 228) & (g <= 6) & (linhas >= y0 + 0.55 * h)
+    if not sombra.any():
+        return alfa
+    solido = m & ~sombra
+    tem = solido.any(axis=0)
+    base = np.where(tem, solido.shape[0] - 1 - np.argmax(solido[::-1], axis=0), -1)
+    # base sem dentes: a mediana de 5 colunas
+    base = ndimage.median_filter(base, size=5, mode="nearest")
+    tira = sombra & (linhas > base[None, :])
+    lab, _ = ndimage.label(tira)
+    fora = ndimage.binary_dilation(~m, iterations=1)
+    ids = np.unique(lab[fora & tira])
+    tira = np.isin(lab, ids[ids > 0])
+    if not tira.any() or tira.sum() > 0.15 * m.sum():
+        return alfa
+    novo = alfa.copy()
+    novo[ndimage.binary_dilation(tira, iterations=1) & ~solido] = 0
+    viva = _pecas(novo >= 128)
+    return np.where(ndimage.binary_dilation(viva, iterations=1), novo, 0).astype(np.uint8)
+
+
+def _limpa_caixa(rgb, alfa):
+    """Tudo o que sai de baixo de uma caixa: chão claro, sombra cinza e fiapo."""
+    return _sem_fiapo(rgb, _sem_sombra_caixa(rgb, _sem_chao(rgb, alfa)))
 
 
 def _casco(rgb, limiar=16):
@@ -1089,6 +1188,21 @@ def _casco(rgb, limiar=16):
     if dif[alfa >= 128].mean() < 0.12:     # quase nada de objeto dentro: não confia
         return None
     return alfa.astype(np.uint8)
+
+
+def _frente_de_caixa(rgba, papel):
+    """Foto chapada da frente de uma caixa branca (só o emblema no branco,
+    sem a caixa em pé). Recortar pelo desenho desfigurava a caixa; como
+    capa, ela tomava o quadro inteiro e destoava dos outros boxes. Para box,
+    sai a frente inteira como RECORTE: entra de pé sobre o fundo do site,
+    com a sombra refeita, como as caixas fotografadas."""
+    img = rgba.convert("RGB")
+    if papel != "box":
+        return img, CAPA, "frente chapada da caixa: mantida como veio"
+    # a foto inteira é a face da caixa: nada de aparar o branco (sumiria a
+    # caixa e sobraria só o emblema)
+    out = img.convert("RGBA")
+    return _folga(out), RECORTE, "frente da caixa inteira (não havia foto da caixa em pé)"
 
 
 def tratar(dados, recorte="", papel="avulso"):
@@ -1133,7 +1247,7 @@ def tratar(dados, recorte="", papel="avulso"):
         rgb0 = a[..., :3].astype(np.int16)
         limpo = _limpa_sombra(rgb0, alfa)
         if papel == "box":
-            limpo = _sem_fiapo(rgb0, _sem_chao(rgb0, limpo))
+            limpo = _limpa_caixa(rgb0, limpo)
         r = reta(a[..., :3], limpo, "veio sem fundo")
         if r:
             return r
@@ -1173,10 +1287,10 @@ def tratar(dados, recorte="", papel="avulso"):
             # fechados
             alfa_c = _recorte_suave(rgb_)
             if isinstance(alfa_c, str):
-                return rgba.convert("RGB"), CAPA, "frente chapada da caixa: mantida como veio"
+                return _frente_de_caixa(rgba, papel)
             if alfa_c is not None:
                 if papel == "box":
-                    alfa_c = _sem_fiapo(rgb_, _sem_chao(rgb_, alfa_c))
+                    alfa_c = _limpa_caixa(rgb_, alfa_c)
                 r = reta(a[..., :3], alfa_c, "contorno")
                 if r:
                     return r
@@ -1184,6 +1298,12 @@ def tratar(dados, recorte="", papel="avulso"):
                     cx_c = _caixa(alfa_c > 16)
                     out = Image.fromarray(np.dstack([a[..., :3], alfa_c]), "RGBA").crop(cx_c)
                     return _folga(out), RECORTE, "fundo removido (contorno do objeto)"
+        if papel == "box":
+            alfa_e = _caixa_clara_no_escuro(rgb_)
+            if alfa_e is not None:
+                cx_e = _caixa(alfa_e > 16)
+                out = Image.fromarray(np.dstack([_sem_halo(a[..., :3], alfa_e), alfa_e]), "RGBA").crop(cx_e)
+                return _folga(out), RECORTE, "fundo escuro removido (caixa clara)"
         if recorte == "sim" or (avulso and not em_pe):
             ia = _so_ia(rgba, cru=True)
             if ia is not None:
@@ -1261,14 +1381,27 @@ def tratar(dados, recorte="", papel="avulso"):
             return como_veio("capa")
         so_reta = solido and not objeto       # se não sair capa reta, fica como veio
 
+    if papel == "box":
+        # caixa: o fundo sai pelo "fundo liso" (o degradê e a sombra suave
+        # somem, a lombada branca com borda fica). Só vale se não sobrar
+        # fundo demais (foto com ruído, em que o liso não anda)
+        alfa_s = _recorte_suave(rgb)
+        if isinstance(alfa_s, str):
+            return _frente_de_caixa(rgba, papel)
+        if alfa_s is not None and (alfa_s >= 128).sum() <= 1.25 * frente.sum():
+            alfa_s = _limpa_caixa(rgb, alfa_s)
+            cx_s = _caixa(alfa_s > 16) or cx
+            out = Image.fromarray(np.dstack([_sem_halo(a[..., :3], alfa_s), alfa_s]), "RGBA").crop(cx_s)
+            return _folga(out), RECORTE, "fundo liso removido, chão e sombra tirados"
+
     duro = ndimage.binary_opening(frente, iterations=1)       # tira poeira solta do fundo
     duro = ndimage.binary_erosion(duro, iterations=1)         # 1 px para dentro: some o halo branco
     suave = ndimage.gaussian_filter(duro.astype(np.float32), 0.8)
     alfa_novo = (np.clip(suave * 1.25, 0, 1) * 255).astype(np.uint8)
     alfa_novo, motivo = _refina(rgb, frente, alfa_novo)
     if papel == "box":
-        alfa_novo = _sem_fiapo(rgb, _sem_chao(rgb, alfa_novo))
-        motivo += ", chão tirado"
+        alfa_novo = _limpa_caixa(rgb, alfa_novo)
+        motivo += ", chão e sombra tirados"
     r = reta(a[..., :3], alfa_novo, motivo)
     if r:
         return r
@@ -1388,6 +1521,31 @@ def folhas(itens, prefixo, titulo, por_folha=40, colunas=8):
 
 
 # ----------------------------------------------------------------- principal
+PASTA_ORIG = os.path.join(PASTA, "originais")
+
+
+def _guarda_original(slug, dados):
+    """Box: guarda a foto como veio da loja (JPEG leve, até 900 px) em
+    capas/originais/. Só serve para conferir e melhorar o recorte depois;
+    o site não usa esta pasta."""
+    try:
+        im = Image.open(io.BytesIO(dados))
+        im = ImageOps.exif_transpose(im)
+        if im.mode in ("RGBA", "LA", "P"):
+            fundo = Image.new("RGB", im.size, (255, 255, 255))
+            im = im.convert("RGBA")
+            fundo.paste(im, mask=im.getchannel("A"))
+            im = fundo
+        im = im.convert("RGB")
+        if max(im.size) > 900:
+            k = 900 / max(im.size)
+            im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+        os.makedirs(PASTA_ORIG, exist_ok=True)
+        im.save(os.path.join(PASTA_ORIG, slug + ".jpg"), "JPEG", quality=88)
+    except Exception:  # noqa: BLE001
+        pass
+
+
 def main(acervo=os.path.join(RAIZ, "acervo.js"), baixador=baixar):
     conferir_site()
     livros = ler_acervo(acervo)
@@ -1430,6 +1588,8 @@ def main(acervo=os.path.join(RAIZ, "acervo.js"), baixador=baixar):
         for k, url in enumerate(urls):
             try:
                 dados, usada = baixar_melhor(url, baixador)
+                if papel == "box":
+                    _guarda_original(chave, dados)
                 img, tipo, motivo = tratar(dados, recorte, papel)
                 orig = (img.width, img.height)
                 img = reduzir(img)
@@ -1456,6 +1616,13 @@ def main(acervo=os.path.join(RAIZ, "acervo.js"), baixador=baixar):
 
     itens = {c: r for c, g, r in resultados if g == "itens"}
     sug = {c: r for c, g, r in resultados if g == "sug"}
+
+    # originais de box que não existe mais
+    if os.path.isdir(PASTA_ORIG):
+        caixas = {b["slug"] for b in livros if b.get("box")}
+        for f in os.listdir(PASTA_ORIG):
+            if f.endswith(".jpg") and f[:-4] not in caixas:
+                os.remove(os.path.join(PASTA_ORIG, f))
 
     # arquivos que não pertencem mais a nenhum anúncio
     for pasta, validos in ((PASTA, set(itens)), (PASTA_SUG, set(sug))):

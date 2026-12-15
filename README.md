@@ -167,7 +167,7 @@ outros anúncios do site.
   HarperCollins, e a *Coleção Duna* são os **2 boxes** da Aleph. Quem quiser separado
   leva box por box, nunca livro por livro.
 - **"Box" no título só para caixa de verdade.** As antigas "Box Coleção" que são
-  livros soltos (Harry Potter, Star Wars, Crônicas dos Kane, Magnus Chase, Provações de
+  livros soltos (Harry Potter, Crônicas dos Kane, Magnus Chase, Provações de
   Apolo, Como Treinar o Seu Dragão, Gelo e Fogo, Ciclo A Herança, A Doutrina da Morte,
   A Rainha Vermelha) agora se chamam *Coleção* ou *Trilogia*. O endereço (`slug`)
   continua o mesmo, para não quebrar link nem QR code.
@@ -196,15 +196,19 @@ parte do site: envie junto com os outros arquivos.
 
 ## Números do acervo
 
-- **446 anúncios** (nov/2026): avulsos, boxes e coleções. **79 volumes moram dentro de box**
+- **420 anúncios** (dez/2026, depois de sair a linha Star Wars): 341 na vitrine
+  (267 avulsos, 40 boxes e 54 coleções) e **79 volumes que moram dentro de box**
   (`dentro`) e só saem com a caixa
-- Avulsos de **R$ 9 a R$ 49** (somam R$ 7.969); coleções de **R$ 36 a R$ 569**
-- Vitrine cheia: **R$ 17.408**
-- **100 volumes já conferidos um a um** (campo `conf`), com o estado real e a
+- Avulsos de **R$ 9 a R$ 49** (somam R$ 5.570); boxes de **R$ 28 a R$ 229** (somam
+  R$ 3.173); coleções de **R$ 39 a R$ 569**
+- Tudo vendido peça por peça (avulsos e boxes): **R$ 8.743**
+- **78 volumes já conferidos um a um** (campo `conf`), com o estado real e a
   observação do que foi visto; os outros seguem no estado do cadastro
-- Estados hoje: 286 como novo · 113 ótimo · 31 bom
-- Preço "de" = livro novo hoje (set/2026), levantado nas editoras
-- Preço "por" = régua sobre esse valor, conforme o estado:
+- Estados hoje: 287 como novo · 100 ótimo · 33 bom
+- Preço de referência = **preço do livro novo** (set/2026), levantado nas editoras.
+  No site ele aparece como *novo R$ X*, sem risco, e o selo diz *X% abaixo do novo*: é
+  uma comparação com o livro novo, não um "de/por" de preço que você tenha cobrado antes
+- Preço de venda = régua sobre esse valor, conforme o estado:
 
 | Estado | % do preço novo |
 |---|---|
@@ -254,17 +258,20 @@ montagem dos volumes no lugar dela, e não a capa desenhada.
 Foto deitada ou quadrada que ainda não foi recortada aparece inteira, sem cortar as
 laterais, sobre um fundo desfocado dela mesma.
 
-**Montagem das coleções (entrega 10): um desenho só, o leque.**
+**Montagem das coleções (entrega 11): um desenho só, o leque.**
 
-- **Toda coleção** aparece em leque de três capas retas, o volume 1 no meio, na frente,
-  o 2 à esquerda e o 3 à direita.
+- **Toda coleção** aparece em leque de três, o volume 1 no meio, na frente, o 2 à
+  esquerda e o 3 à direita.
 - Coleção feita **só de boxes** (Agatha Christie, 9 caixas; Duna, 2; Universo
-  Shadowhunters, 3) abre o leque nos livros de dentro das caixas, um de cada box por
-  vez: Duna mostra *Duna*, *Imperador-Deus de Duna* e *Messias de Duna*. A etiqueta diz
-  "2 boxes · 6 livros". A grade de caixas da entrega 6 só volta se faltar capa de volume.
-- Coleção **mista** (um box mais livros soltos, como ACOTAR, Dragões de Éter, O Povo do
-  Ar) monta o leque só com os livros soltos: a foto da caixa no meio deles quebrava o
-  desenho.
+  Shadowhunters, 3) mostra **as próprias caixas**, de pé, com a sombra refeita. É a
+  edição que vai junto: as capas soltas dos volumes podiam ser de outra edição (era o
+  caso da Agatha). A etiqueta diz "9 boxes · 27 livros".
+- As outras coleções pegam **uma capa de cada parte por vez**, na ordem do cadastro:
+  cada subcoleção, série ou box conta como uma parte. Assim a *Obra Completa de James
+  Dashner* mostra Maze Runner **e** A Doutrina da Morte, e o *Mundo Bruxo Completo*
+  mostra Harry Potter **e** Animais Fantásticos.
+- A foto de um box só entra no leque quando faltam capas soltas: *Coleção Legend* e
+  *Coleção O Povo do Ar* mostram o box e o livro avulso que vai junto.
 - No leque as capas têm a mesma largura e a proporção de cada uma fica entre 0,62 e
   0,75: o leque sai parelho e nenhuma capa sai esticada.
 - **Capa avulsa ocupa o card inteiro** sempre que a proporção dela fica entre 0,58 e
@@ -311,6 +318,26 @@ Também nesta rodada:
 - *O Cálice dos Deuses* saiu do acervo (só existe em e-book). A Coleção Percy Jackson
   ficou com 8 volumes (R$ 178) e o Universo Rick Riordan com 31 livros (R$ 569).
 
+### Entrega 11 (dez/2026)
+
+- **Star Wars fora do acervo**: os 25 livros e a *Coleção Star Wars* saíram do
+  cadastro.
+- *O Oráculo Oculto* (Rick Riordan) estava dentro da coleção de Catherine Fisher. Voltou
+  para *As Provações de Apolo*, e *As Profecias do Oráculo* ficou com os três livros
+  dela (R$ 53).
+- Fotos novas: *Box As Peças Infernais* (a da Record, com os três livros na frente da
+  caixa), *Box O Povo do Ar* (os quatro livros com a caixa, foto de estúdio) e *Box
+  Jogos Vorazes* branco (a caixa inteira, com "Edição Comemorativa").
+- **Descrições reescritas**: o *Sobre* de cada anúncio agora abre com o gancho da
+  história e diz por que vale ter aquele livro ou conjunto, com o detalhe da edição. O
+  *Para quem* é próprio de cada série, sem as frases genéricas repetidas. *Destaque*
+  que só repetia o novo *Sobre* saiu (14 anúncios).
+- **Preço de referência sem risco**: *novo R$ X* no card, *Preço de referência do livro
+  novo* na janela do livro e *X% abaixo do novo* no selo.
+- **Topo da vitrine sorteado a cada visita**: os cinco kits do topo mudam a cada
+  recarga (os de `destaques` continuam na frente).
+- **Voltar ao topo** funciona de novo (o botão chamava o `scrollTo` do próprio botão).
+
 ### Fotos de coleção da sua lista
 
 Das 52 imagens que você levantou, 36 já estavam no site (a maioria é capa de volume 1 e
@@ -348,8 +375,7 @@ exatamente o que vai junto e melhora sozinha a cada capa de volume preenchida.
 - **Baixar acervo.js** devolve o arquivo inteiro já com as capas e decisões dentro.
   Você só substitui o arquivo no repositório e dá `git push`.
 
-Quinze anúncios seguem com `revisar: 1` e aparecem na aba *Conferir edição*: os
-Star Wars colhidos em sites de resenha (a Aleph tirou a linha do catálogo), as duas
+Quatro anúncios seguem com `revisar: 1` e aparecem na aba *Conferir edição*: as duas
 edições de *Animais Fantásticos* e outros que esperam o ISBN do seu exemplar.
 
 **Sobre os Agatha Christie:** são os **9 boxes da coleção da HarperCollins** (3 livros
@@ -433,6 +459,27 @@ A cada publicação, o GitHub roda duas tarefas sozinho (arquivo
   com corte pedido na URL (`?w=250&h=420&crop`).
 
 A versão 5 reprocessa todas as capas uma vez, na próxima publicação.
+
+**Versão 6 do tratamento (entrega 11):**
+
+- **box sem sombra cinza no chão.** A sombra que a loja deixa embaixo da caixa ficava
+  dentro do recorte (*Agatha 7*, *Machado de Assis*, *Tempest*). Agora o robô acha a
+  base da caixa coluna por coluna e tira o cinza liso que fica abaixo dela, junto com o
+  reflexo (o "espelho" do *Machado de Assis*);
+- **lombada branca fica.** O box passou a sair pelo fundo liso da loja, e não mais pela
+  cor: a lombada branca com borda (*Champion* no box *Legend*, *A Volta ao Mundo em 80
+  Dias* no *Jules Verne*) não se mistura mais com o fundo;
+- **sem contorno claro** em volta da caixa: a borda misturada com o branco da foto
+  ganha a cor de dentro do objeto;
+- **caixa clara sobre pano ou mesa escura** sai pela claridade (a IA de recorte ficava
+  só com o desenho da frente). É o caso da nova foto do box branco de *Jogos Vorazes*;
+- **frente chapada de caixa** (só o emblema no branco) sai inteira, de pé, como as
+  outras caixas, em vez de ocupar o quadro todo;
+- **as fotos originais dos boxes ficam guardadas** em `capas/originais/` (JPEG leve).
+  Não pesam no site, que não usa a pasta: servem para conferir e melhorar o recorte
+  depois sem depender da loja.
+
+A versão 6 reprocessa todas as capas uma vez, na próxima publicação.
 
 A vitrine usa a cópia guardada primeiro: carrega mais rápido, não depende de loja
 nenhuma e não sofre com site que bloqueia imagem "emprestada". Sem a cópia, vale a

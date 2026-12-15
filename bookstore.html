@@ -271,7 +271,7 @@ img{max-width:100%;display:block}
   text-wrap:pretty;min-height:2.4em}
 .ca{font-size:.74rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .cf{margin-top:auto;padding-top:.5rem;display:flex;align-items:flex-end;justify-content:space-between;gap:.4rem}
-.pr .was{font-size:.7rem;color:var(--faint);text-decoration:line-through;line-height:1.2}
+.pr .was{font-size:.68rem;color:var(--faint);line-height:1.2}
 .pr .now{font-family:var(--disp);font-size:1.22rem;font-weight:700;letter-spacing:-.02em;line-height:1.1}
 .pr .off{display:inline-block;margin-left:.3rem;font-size:.65rem;font-weight:800;color:var(--green);
   background:var(--green-soft);padding:.1rem .35rem;border-radius:5px;vertical-align:middle}
@@ -353,7 +353,7 @@ img{max-width:100%;display:block}
 .m-author{font-size:.9rem;color:var(--muted);margin-top:.25rem}
 .m-price{margin:1.1rem 0;padding:1rem 1.1rem;border-radius:var(--r-m);background:var(--gold-soft);
   border:1px solid var(--gold-ring)}
-.m-price .was{font-size:.82rem;color:var(--muted);text-decoration:line-through}
+.m-price .was{font-size:.82rem;color:var(--muted)}
 .m-price .row{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;margin-top:.15rem}
 .m-price .now{font-family:var(--disp);font-size:2.1rem;font-weight:700;letter-spacing:-.03em;line-height:1}
 .m-price .off{font-size:.76rem;font-weight:800;color:#fff;background:var(--green);padding:.22rem .5rem;border-radius:7px}
@@ -543,7 +543,7 @@ body.has-bar .main{padding-bottom:6.5rem}
 .prow{display:flex;align-items:baseline;gap:.8rem;flex-wrap:wrap}
 .pnow{font-family:var(--disp);font-size:clamp(2.2rem,6vw,3rem);font-weight:700;letter-spacing:-.035em;line-height:1}
 .pnow .cur{font-size:.5em;font-weight:600;margin-right:.15em;color:var(--muted)}
-.pwas{font-size:.95rem;color:var(--muted);text-decoration:line-through}
+.pwas{font-size:.85rem;color:var(--muted)}
 .poff{font-size:.8rem;font-weight:800;color:#fff;background:var(--green);padding:.25rem .6rem;border-radius:8px}
 .phint{font-size:.85rem;color:var(--ink-2);margin-top:.6rem;line-height:1.5}
 .cta-col{display:flex;flex-direction:column;gap:.6rem;margin-top:1.2rem}
@@ -828,8 +828,8 @@ const P = {
       <div class="buybox">
         <div class="prow">
           <span class="pnow"><span class="cur">R$</span>${b.v}</span>
-          ${b.op && !b.s ? `<span class="pwas">${money2(b.op)}</span>` : ''}
-          ${off && !b.s ? `<span class="poff">-${off}%</span>` : ''}
+          ${b.op && !b.s ? `<span class="pwas">novo ${money2(b.op)}</span>` : ''}
+          ${off && !b.s ? `<span class="poff">${off}% abaixo do novo</span>` : ''}
         </div>
         <p class="phint">${b.s
           ? 'Este exemplar já foi vendido. Me chame que eu vejo o que tenho parecido.'

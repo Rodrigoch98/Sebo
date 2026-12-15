@@ -311,30 +311,59 @@ ${saga ? `<text x="150" y="404" font-family="Helvetica,Arial,sans-serif" font-si
     return saida;
   },
 
-  montagem(slot, b, eager) {
-    /* TODA coleção usa o mesmo desenho: o leque de capas retas.
-       Coleção feita só de boxes (Agatha em 9 caixas, Duna em 2, Universo
-       Shadowhunters em 3): o leque abre nos livros de dentro das caixas,
-       um de cada box por vez (o 1º de cada, depois o 2º...), e a etiqueta
-       diz quantos boxes e livros vão juntos. Coleção mista (um box + livros
-       soltos): o leque usa só os livros soltos, que são capas retas do
-       mesmo formato; a foto de caixa no meio deles quebrava o desenho. */
-    const todas = this.membros(b, 99);
-    const ehCaixa = x => !!(x.box && x.img);
-    const caixas = todas.filter(ehCaixa);
-    let vols, deBoxes = false;
-    if (todas.length >= 2 && caixas.length === todas.length) {
-      const filas = caixas.map(c => (c.parts || []).map(s => BY[s]).filter(v => v && v.img));
-      vols = [];
-      for (let i = 0; vols.length < 3 && filas.some(f => f.length > i); i++) {
-        filas.forEach(f => { if (f[i] && vols.length < 3) vols.push(f[i]); });
+  /* grupos de uma coleção, na ordem do cadastro: cada subcoleção é um grupo
+     (os volumes dela), cada box com foto é um grupo sozinho e os livros
+     soltos se juntam pela série (sg). É o que deixa o leque mostrar uma
+     capa de cada parte: Obra Completa do James Dashner abre com Maze Runner
+     E A Doutrina da Morte; Mundo Bruxo, com Harry Potter E Animais
+     Fantásticos. */
+  grupos(b) {
+    const gs = [], porChave = new Map();
+    const poe = (chave, x) => {
+      let g = porChave.get(chave);
+      if (!g) { g = []; porChave.set(chave, g); gs.push(g); }
+      g.push(x);
+    };
+    (b.parts || []).forEach(s => {
+      const x = BY[s];
+      if (!x) return;
+      if (x.parts && x.parts.length && !(x.box && x.img)) {
+        const vols = this.membros(x, 99).filter(v => !(v.box && v.img));
+        if (vols.length) gs.push(vols);
+        return;
       }
-      if (vols.length < 2) return this.grade(slot, b, caixas, eager);
+      if (x.box && x.img) { poe('box:' + x.slug, x); return; }
+      poe('sg:' + (x.sg || x.slug), x);
+    });
+    return gs;
+  },
+
+  montagem(slot, b, eager) {
+    /* TODA coleção usa o mesmo desenho: o leque de três, o primeiro no
+       meio, na frente.
+       • Coleção feita só de boxes (Agatha em 9 caixas, Duna em 2, Universo
+         Shadowhunters em 3): o leque mostra as próprias caixas, de pé, com
+         a sombra refeita. É a edição que vai junto: as capas avulsas dos
+         volumes podem ser de outra edição (era o caso da Agatha).
+       • As outras: uma capa de cada parte por vez (subcoleção, série),
+         na ordem do cadastro. Foto de box só entra quando faltam capas
+         retas (Legend: o box e o Rebel). */
+    const ehCaixa = x => !!(x && x.box && x.img);
+    const diretos = (b.parts || []).map(s => BY[s]).filter(Boolean);
+    let vols, deBoxes = false;
+    if (diretos.length >= 2 && diretos.every(ehCaixa)) {
+      vols = diretos.slice(0, 3);
       deBoxes = true;
     } else {
-      const soltos = todas.filter(x => !ehCaixa(x));
-      vols = (soltos.length >= 2 ? soltos : todas).slice(0, 3);
+      const gs = this.grupos(b);
+      const deCapas = gs.filter(g => !(g.length === 1 && ehCaixa(g[0])));
+      const usa = deCapas.reduce((n, g) => n + g.length, 0) >= 2 ? deCapas : gs;
+      vols = [];
+      for (let i = 0; vols.length < 3 && usa.some(g => g.length > i); i++) {
+        usa.forEach(g => { if (g[i] && vols.length < 3 && !vols.includes(g[i])) vols.push(g[i]); });
+      }
     }
+    const caixas = diretos.filter(ehCaixa);
     if (vols.length < 2) return false;
 
     /* estilo aplicado em linha e com !important: assim a montagem se encaixa
@@ -367,15 +396,20 @@ ${saga ? `<text x="150" y="404" font-family="Helvetica,Arial,sans-serif" font-si
       const im = document.createElement('img');
       im.alt = '';
       im.decoding = 'async';
+      /* caixa: de pé (sem girar), inteira e com a sombra refeita; um pouco
+         maior que a capa, porque a foto traz a caixa em perspectiva */
+      const cx = ehCaixa(v);
       st(im, {
-        position: 'absolute', left: p.l + '%', top: '50%', width: p.w + '%',
-        height: 'auto', 'aspect-ratio': '2 / 3', 'object-fit': 'cover',
+        position: 'absolute', left: (cx ? p.l - 3 : p.l) + '%', top: '50%', width: (cx ? p.w + 6 : p.w) + '%',
+        height: 'auto', 'aspect-ratio': '2 / 3', 'object-fit': cx ? 'contain' : 'cover',
         'z-index': String(p.z),
-        transform: 'translateY(calc(-50% + ' + p.dy + '%)) rotate(' + p.r + 'deg)',
-        'border-radius': '3px', 'box-shadow': '0 8px 20px rgba(0,0,0,.42)', opacity: '1'
+        transform: 'translateY(calc(-50% + ' + p.dy + '%)) rotate(' + (cx ? 0 : p.r) + 'deg)',
+        'border-radius': cx ? '0' : '3px', 'box-shadow': cx ? 'none' : '0 8px 20px rgba(0,0,0,.42)',
+        filter: cx ? this.SOMBRA : 'none', opacity: '1'
       });
-      /* a capa desenhada do volume é o ponto de partida; a real entra por cima */
-      im.src = this.generated(v);
+      /* a capa desenhada do volume é o ponto de partida; a real entra por
+         cima (na caixa, nada aparece até a foto chegar) */
+      im.src = cx ? 'data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==' : this.generated(v);
       if (v.img) {
         const loc = this.local(v, v.img);
         const fontes = [this.fonte(v, v.img), v.img].concat(v.alt || []).filter((x, i, a) => a.indexOf(x) === i);
@@ -389,7 +423,7 @@ ${saga ? `<text x="150" y="404" font-family="Helvetica,Arial,sans-serif" font-si
                inteira, sem moldura, com a sombra refeita. Cortar para o
                formato de capa deixaria cantos vazios e a sombra velha. */
             const r = real.naturalWidth / (real.naturalHeight || 1);
-            if ((k === 0 && loc && loc.tipo === 'r') || r > 0.76) {
+            if (cx || (k === 0 && loc && loc.tipo === 'r') || r > 0.76) {
               st(im, { 'object-fit': 'contain', 'border-radius': '0', 'box-shadow': 'none', filter: this.SOMBRA });
             } else {
               /* capa reta: o quadro toma a proporção da própria capa (mesma
