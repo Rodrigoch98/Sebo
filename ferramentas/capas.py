@@ -27,7 +27,7 @@ Se a IA discordar demais do recorte por cor, ou não puder ser instalada, o
 robô segue só com o recorte por cor e uma limpeza de sombra por cor e
 textura. Nada disso muda o site: só a qualidade da cópia em capas/.
 
-Papel de cada imagem (versão 6):
+Papel de cada imagem (versão 7):
   • livro avulso: a capa sai RETA e ocupa o quadro inteiro, como uma capa
     escaneada. Foto de livro em 3D, em pé, com lombada, páginas, sombra ou
     fundo branco vira só a frente da capa, cortada rente: o topo e a base
@@ -78,13 +78,15 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from scipy import ndimage
 
-VERSAO = 6                  # mude para reprocessar tudo depois de alterar o tratamento
+VERSAO = 7                  # mude para reprocessar tudo depois de alterar o tratamento
                             # 3: sombra original tirada, moldura branca cortada, IA de recorte
                             # 4: avulso vira capa reta, box sem chão, versão maior da imagem
                             # 5: lombada sai pela dobra, livro de estúdio (degradê, reflexo),
                             #    proporção de capa, box sem casco nem fiapo, borda lisa
                             # 6: box pelo fundo liso (lombada branca fica), sem sombra cinza
                             #    no chão nem halo claro; frente chapada de box vira recorte
+                            # 7: caixa clara em fundo escuro mesmo com margem branca na foto;
+                            #    recorte "casco" para lombada branca sem borda
 FORMATO = "webp"            # "webp" ou "png"
 LADO_MAX = 900              # maior lado da imagem guardada, em pixels
 LADO_MIN = 720              # imagem menor que isso é ampliada (com reforço de nitidez)

@@ -484,7 +484,9 @@ A versão 5 reprocessa todas as capas uma vez, na próxima publicação.
   Não pesam no site, que não usa a pasta: servem para conferir e melhorar o recorte
   depois sem depender da loja.
 
-A versão 6 reprocessa todas as capas uma vez, na próxima publicação.
+A versão 6 reprocessa todas as capas uma vez, na próxima publicação. A versão 7, no
+mesmo dia, só acrescentou a margem branca no corte em fundo escuro e o `recorte:
+"casco"`; ela também reprocessa tudo uma vez.
 
 A vitrine usa a cópia guardada primeiro: carrega mais rápido, não depende de loja
 nenhuma e não sofre com site que bloqueia imagem "emprestada". Sem a cópia, vale a
