@@ -27,7 +27,7 @@ Se a IA discordar demais do recorte por cor, ou não puder ser instalada, o
 robô segue só com o recorte por cor e uma limpeza de sombra por cor e
 textura. Nada disso muda o site: só a qualidade da cópia em capas/.
 
-Papel de cada imagem (versão 7):
+Papel de cada imagem (versão 8):
   • livro avulso: a capa sai RETA e ocupa o quadro inteiro, como uma capa
     escaneada. Foto de livro em 3D, em pé, com lombada, páginas, sombra ou
     fundo branco vira só a frente da capa, cortada rente: o topo e a base
@@ -40,7 +40,8 @@ Papel de cada imagem (versão 7):
   • box (campo `box`): a caixa sai recortada pelo fundo liso da loja (o
     degradê e a sombra suave saem, a lombada branca com borda fica), sem a
     sombra cinza no chão, sem reflexo, sem o fiapo embaixo dela e sem o
-    contorno claro que o fundo branco deixava na borda. Caixa clara
+    contorno claro que o fundo branco deixava na borda (a IA de recorte
+    serve de juiz: só sai o que ela garante ser fundo). Caixa clara
     fotografada sobre pano ou mesa escura sai pela claridade. Caixa com
     livros abertos em leque: sai só o fundo, o vão entre eles fica vazio.
     Frente chapada de caixa branca (só o emblema no branco) sai inteira,
@@ -78,7 +79,7 @@ import numpy as np
 from PIL import Image, ImageDraw, ImageFont, ImageOps
 from scipy import ndimage
 
-VERSAO = 7                  # mude para reprocessar tudo depois de alterar o tratamento
+VERSAO = 8                  # mude para reprocessar tudo depois de alterar o tratamento
                             # 3: sombra original tirada, moldura branca cortada, IA de recorte
                             # 4: avulso vira capa reta, box sem chão, versão maior da imagem
                             # 5: lombada sai pela dobra, livro de estúdio (degradê, reflexo),
@@ -87,6 +88,8 @@ VERSAO = 7                  # mude para reprocessar tudo depois de alterar o tra
                             #    no chão nem halo claro; frente chapada de box vira recorte
                             # 7: caixa clara em fundo escuro mesmo com margem branca na foto;
                             #    recorte "casco" para lombada branca sem borda
+                            # 8: box com a IA de juiz: sai a sombra do chão que sobrava e a
+                            #    franja de pontinhos claros em volta da caixa
 FORMATO = "webp"            # "webp" ou "png"
 LADO_MAX = 900              # maior lado da imagem guardada, em pixels
 LADO_MIN = 720              # imagem menor que isso é ampliada (com reforço de nitidez)
@@ -1037,6 +1040,59 @@ def _recorte_suave(rgb):
     return (np.clip((suave - 0.5) * 2.2 + 0.5, 0, 1) * 255).astype(np.uint8)
 
 
+def _refina_caixa(rgb, alfa):
+    """Box: a IA de recorte (que separa bem objeto e sombra, mas às vezes
+    perde lombada branca ou deixa o desenho meio transparente) serve de juiz,
+    não de tesoura. Do recorte pelo fundo liso sai só o que a IA tem certeza
+    de ser fundo e que tem cara de fundo:
+      • sombra: pedaço cinza, mais escuro que o fundo, encostado na borda
+        do recorte, pequeno e na parte de baixo do objeto (a sombra no chão
+        do Tempest e da Agatha 7);
+      • franja: os 2 px da borda com a cor do fundo (os pontinhos brancos em
+        volta da caixa, que a ampliação deixava à mostra).
+    Sem a IA, o recorte fica como estava."""
+    obj = alfa >= 128
+    if obj.sum() < 500:
+        return alfa
+    ml = _ia_mascara(rgb)
+    if ml is None:
+        return alfa
+    certo_fundo = ml < 0.1
+    ia = ndimage.binary_dilation(ml >= 0.5, iterations=2)
+    fundo = np.median(_anel(rgb), axis=0)
+    dist = np.abs(rgb - fundo).max(axis=2)
+    cro = rgb.max(axis=2) - rgb.min(axis=2)
+    lum = rgb.mean(axis=2)
+    # sombra: cinza, mais escura que o fundo, na parte de baixo do objeto
+    cand = obj & certo_fundo & ~ia & (cro < 24) & (lum < float(fundo.mean()) - 10)
+    tira = np.zeros_like(obj)
+    if cand.any():
+        ys = np.nonzero(obj.any(axis=1))[0]
+        y0, y1 = int(ys[0]), int(ys[-1])
+        lab, n = ndimage.label(cand)
+        borda = obj & ~ndimage.binary_erosion(obj, iterations=1)
+        tam = np.bincount(lab.ravel(), minlength=n + 1)
+        toca = np.zeros(n + 1, bool)
+        toca[np.unique(lab[borda & cand])] = True
+        topo = np.full(n + 1, obj.shape[0])
+        for k, sl in enumerate(ndimage.find_objects(lab), 1):
+            if sl is not None:
+                topo[k] = sl[0].start
+        ok = toca & (tam < 0.15 * obj.sum()) & (topo >= y0 + 0.55 * (y1 - y0))
+        ok[0] = False
+        tira |= ok[lab]
+    # franja
+    faixa = obj & ~ndimage.binary_erosion(obj, iterations=2)
+    tira |= faixa & certo_fundo & (dist < 60)
+    if not tira.any():
+        return alfa
+    novo = ndimage.binary_opening(obj & ~tira, iterations=1)
+    novo = _pecas(novo, 0.02)
+    suave = ndimage.gaussian_filter(novo.astype(np.float32), 0.7)
+    novo_a = (np.clip((suave - 0.5) * 2.2 + 0.5, 0, 1) * 255).astype(np.uint8)
+    return np.minimum(alfa, novo_a)
+
+
 def _fecha_caixa(alfa):
     """Só com `recorte: "casco"` no anúncio. Caixa é um objeto convexo:
     quando o recorte perdeu um pedaço (lombada branca sem borda, como a de
@@ -1328,7 +1384,7 @@ def tratar(dados, recorte="", papel="avulso"):
                 return _frente_de_caixa(rgba, papel)
             if alfa_c is not None:
                 if papel == "box":
-                    alfa_c = _limpa_caixa(rgb_, alfa_c)
+                    alfa_c = _refina_caixa(rgb_, _limpa_caixa(rgb_, alfa_c))
                 r = reta(a[..., :3], alfa_c, "contorno")
                 if r:
                     return r
@@ -1434,7 +1490,7 @@ def tratar(dados, recorte="", papel="avulso"):
         if isinstance(alfa_s, str):
             return _frente_de_caixa(rgba, papel)
         if alfa_s is not None and (alfa_s >= 128).sum() <= 1.25 * frente.sum():
-            alfa_s = _limpa_caixa(rgb, alfa_s)
+            alfa_s = _refina_caixa(rgb, _limpa_caixa(rgb, alfa_s))
             if casco:
                 alfa_s = _fecha_caixa(alfa_s)
             cx_s = _caixa(alfa_s > 16) or cx

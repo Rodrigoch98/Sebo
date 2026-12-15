@@ -488,6 +488,17 @@ A versão 6 reprocessa todas as capas uma vez, na próxima publicação. A vers�
 mesmo dia, só acrescentou a margem branca no corte em fundo escuro e o `recorte:
 "casco"`; ela também reprocessa tudo uma vez.
 
+**Versão 8 (entrega 11, correção):** o recorte pelo fundo liso ainda deixava, nos
+boxes, a sombra do chão ao lado da caixa (*Tempest*, *Agatha 7*) e uma franja de
+pontinhos claros na borda, que a ampliação da imagem deixava à mostra (*Princesa das
+Cinzas*, *Tetralogia Angélica*, as nove *Agatha*, *The Witcher*, *Os Heróis do
+Olimpo*, *Desventuras*). Agora a IA de recorte entra como **juiz**, não como tesoura:
+do recorte só sai o que a IA garante ser fundo e que tem cara de fundo, ou seja, a
+sombra cinza encostada na parte de baixo da caixa e os 2 px da borda com a cor do
+fundo. Onde a IA erra (perde lombada branca, deixa o desenho meio transparente), o
+recorte pelo fundo liso continua valendo. Conferido nos 40 boxes com as fotos
+originais guardadas em `capas/originais/`.
+
 A vitrine usa a cópia guardada primeiro: carrega mais rápido, não depende de loja
 nenhuma e não sofre com site que bloqueia imagem "emprestada". Sem a cópia, vale a
 URL do cadastro, como antes. Imagem já tratada não é baixada de novo.
