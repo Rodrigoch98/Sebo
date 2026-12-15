@@ -144,7 +144,7 @@ Tudo em `acervo.js`, no array `ACERVO_RAW`.
 | `s` | `1` = vendido direto no cadastro (fica fixo, o painel não mexe) |
 | `img` | URL fixa da capa. É a única fonte de capa real do site |
 | `alt` | Outros endereços da **mesma** capa (mesma edição), tentados em ordem se o `img` falhar. Nunca outra edição |
-| `recorte` | `sim` força o robô a tirar o fundo (caixa fotografada em pé sobre branco); `nao` proíbe |
+| `recorte` | `sim` força o robô a tirar o fundo (caixa fotografada em pé sobre branco); `nao` proíbe; `casco` (só box) fecha o recorte pelo contorno da caixa, quando uma lombada branca sem borda some no fundo (usado no *Box Legend*) |
 | `revisar` | `1` = capa achada automaticamente, edição ainda por conferir |
 | `sug` | Imagens sugeridas esperando conferência em `capas.html` (a vitrine ignora) |
 | `d` | Descrição em blocos `Rótulo: texto`, separados por linha em branco |
@@ -472,7 +472,12 @@ A versão 5 reprocessa todas as capas uma vez, na próxima publicação.
 - **sem contorno claro** em volta da caixa: a borda misturada com o branco da foto
   ganha a cor de dentro do objeto;
 - **caixa clara sobre pano ou mesa escura** sai pela claridade (a IA de recorte ficava
-  só com o desenho da frente). É o caso da nova foto do box branco de *Jogos Vorazes*;
+  só com o desenho da frente), mesmo quando a foto do anúncio vem com margem branca em
+  volta. É o caso da nova foto do box branco de *Jogos Vorazes*;
+- **`recorte: "casco"`**: para box com lombada branca sem borda, que se confunde com o
+  fundo branco (*Champion* no *Box Legend*), o recorte é fechado pelo contorno da
+  caixa. Não é automático: na maioria das fotos o contorno devolveria junto o canto de
+  fundo onde estava a sombra do chão;
 - **frente chapada de caixa** (só o emblema no branco) sai inteira, de pé, como as
   outras caixas, em vez de ocupar o quadro todo;
 - **as fotos originais dos boxes ficam guardadas** em `capas/originais/` (JPEG leve).

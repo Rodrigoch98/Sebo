@@ -1035,10 +1035,44 @@ def _recorte_suave(rgb):
     return (np.clip((suave - 0.5) * 2.2 + 0.5, 0, 1) * 255).astype(np.uint8)
 
 
+def _fecha_caixa(alfa):
+    """Só com `recorte: "casco"` no anúncio. Caixa é um objeto convexo:
+    quando o recorte perdeu um pedaço (lombada branca sem borda, como a de
+    Champion no box Legend, que se confunde com o fundo branco), o pedaço
+    volta pelo casco. Não é automático porque, na maioria das fotos, o casco
+    devolve junto o canto de fundo onde estava a sombra do chão."""
+    obj = alfa >= 128
+    if obj.sum() < 500:
+        return alfa
+    casco = _casco_de(obj)
+    falta = casco & ~obj
+    if obj.sum() < 0.9 * casco.sum() or falta.sum() < 0.002 * casco.sum():
+        return alfa
+    casco = ndimage.binary_erosion(casco, iterations=1)
+    suave = ndimage.gaussian_filter(casco.astype(np.float32), 0.7)
+    novo = (np.clip((suave - 0.5) * 2.2 + 0.5, 0, 1) * 255).astype(np.uint8)
+    return np.maximum(alfa, novo)
+
+
 def _caixa_clara_no_escuro(rgb):
     """Caixa clara fotografada sobre fundo escuro (pano, mesa preta): a IA
     costuma ficar só com o desenho da frente, então o recorte é pela
     claridade. Só aceita um objeto inteiro e convexo (a caixa)."""
+    # foto de anúncio costuma vir com margem branca em volta (quadrada):
+    # a conta é feita só dentro da foto de verdade
+    branco = rgb.min(axis=2) >= 235
+    ys = np.where(branco.mean(axis=1) < 0.98)[0]
+    xs = np.where(branco.mean(axis=0) < 0.98)[0]
+    if len(ys) < 60 or len(xs) < 60:
+        return None
+    y0, y1, x0, x1 = int(ys[0]), int(ys[-1]) + 1, int(xs[0]), int(xs[-1]) + 1
+    if (y0, y1, x0, x1) != (0, rgb.shape[0], 0, rgb.shape[1]):
+        dentro = _caixa_clara_no_escuro(rgb[y0:y1, x0:x1])
+        if dentro is None:
+            return None
+        alfa = np.zeros(rgb.shape[:2], np.uint8)
+        alfa[y0:y1, x0:x1] = dentro
+        return alfa
     lum = rgb.mean(axis=2)
     l0 = float(np.median(_anel(rgb).mean(axis=1)))
     if l0 > 90:
@@ -1209,7 +1243,8 @@ def tratar(dados, recorte="", papel="avulso"):
     """Devolve (imagem RGBA ou RGB, tipo, motivo).
 
     recorte: "" decide sozinho; "sim" força tirar o fundo (foto de caixa em
-    pé, por exemplo); "nao" deixa a imagem como veio.
+    pé, por exemplo); "nao" deixa a imagem como veio; "casco" (box) fecha o
+    recorte pelo contorno convexo da caixa, para lombada branca sem borda.
     papel: "avulso" (livro solto: a capa sai reta e ocupa o quadro),
     "box" (caixa: recortada, sem sombra e sem chão) ou "colecao".
 
@@ -1226,6 +1261,7 @@ def tratar(dados, recorte="", papel="avulso"):
     rgba = im.convert("RGBA")
     a = np.asarray(rgba)
     avulso = papel == "avulso"
+    casco = recorte == "casco"              # box: fecha pelo casco (ver _fecha_caixa)
     if papel == "box" and recorte != "nao":
         recorte = "sim"                     # caixa sempre sai recortada
 
@@ -1382,6 +1418,13 @@ def tratar(dados, recorte="", papel="avulso"):
         so_reta = solido and not objeto       # se não sair capa reta, fica como veio
 
     if papel == "box":
+        # caixa clara sobre pano ou mesa escura: sai pela claridade (o "fundo
+        # liso" ficava com o pano em volta da caixa)
+        alfa_e = _caixa_clara_no_escuro(rgb)
+        if alfa_e is not None:
+            cx_e = _caixa(alfa_e > 16)
+            out = Image.fromarray(np.dstack([_sem_halo(a[..., :3], alfa_e), alfa_e]), "RGBA").crop(cx_e)
+            return _folga(out), RECORTE, "fundo escuro removido (caixa clara)"
         # caixa: o fundo sai pelo "fundo liso" (o degradê e a sombra suave
         # somem, a lombada branca com borda fica). Só vale se não sobrar
         # fundo demais (foto com ruído, em que o liso não anda)
@@ -1390,6 +1433,8 @@ def tratar(dados, recorte="", papel="avulso"):
             return _frente_de_caixa(rgba, papel)
         if alfa_s is not None and (alfa_s >= 128).sum() <= 1.25 * frente.sum():
             alfa_s = _limpa_caixa(rgb, alfa_s)
+            if casco:
+                alfa_s = _fecha_caixa(alfa_s)
             cx_s = _caixa(alfa_s > 16) or cx
             out = Image.fromarray(np.dstack([_sem_halo(a[..., :3], alfa_s), alfa_s]), "RGBA").crop(cx_s)
             return _folga(out), RECORTE, "fundo liso removido, chão e sombra tirados"
