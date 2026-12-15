@@ -1,4 +1,4 @@
-Folhas geradas em 2026-12-15 16:11
+Folhas geradas em 2026-12-15 16:16
 
 == capas ==
 001  fundo removido    box-machado-de-assis-colecao-completa  fundo liso removido, chão e sombra tirados · ampliada de 495x581
@@ -334,7 +334,7 @@ Folhas geradas em 2026-12-15 16:11
 331  capa              cidade-dos-anjos-caidos-cassandra-clare-os-instrumentos-mortais  capa · ampliada de 200x298
 332  capa              cidade-das-almas-perdidas-cassandra-clare-os-instrumentos-mortais  capa · ampliada de 200x297
 333  capa              cidade-do-fogo-celestial-cassandra-clare-os-instrumentos-mortais  capa · ampliada de 200x297
-334  fundo removido    box-colecao-os-instrumentos-mortais-cassandra-clare  fundo liso removido, chão e sombra tirados · ampliada de 207x173
+334  fundo removido    box-colecao-os-instrumentos-mortais-cassandra-clare  fundo liso removido, chão e sombra tirados
 335  não baixou        anjo-mecanico-cassandra-clare-as-pecas-infernais  HTTP Error 404: Not Found
 336  capa              principe-mecanico-cassandra-clare-as-pecas-infernais  capa · ampliada de 200x297
 337  não baixou        princesa-mecanica-cassandra-clare-as-pecas-infernais  HTTP Error 404: Not Found
