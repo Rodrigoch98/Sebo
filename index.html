@@ -564,6 +564,9 @@ body.has-bar .main{padding-bottom:6.5rem}
   .hb:nth-child(4){left:190px;transform:rotate(6.5deg);z-index:2}
   .hb:nth-child(5){left:250px;transform:rotate(13deg) translateY(10px);z-index:1}
   .hb .hb-p{font-size:.74rem;left:.55rem;bottom:.55rem}
+  /* os dois da direita ficam por baixo do vizinho da esquerda: o preço vai
+     para o canto direito, que é o que aparece */
+  .hb:nth-child(4) .hb-p,.hb:nth-child(5) .hb-p{left:auto;right:.55rem}
 }
 
 /* ---------- filtros: voltar ao início e limpar ---------- */
