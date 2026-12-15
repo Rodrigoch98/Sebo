@@ -326,8 +326,10 @@ Também nesta rodada:
   para *As Provações de Apolo*, e *As Profecias do Oráculo* ficou com os três livros
   dela (R$ 53).
 - Fotos novas: *Box As Peças Infernais* (a da Record, com os três livros na frente da
-  caixa), *Box O Povo do Ar* (os quatro livros com a caixa, foto de estúdio) e *Box
-  Jogos Vorazes* branco (a caixa inteira, com "Edição Comemorativa").
+  caixa), *Box O Povo do Ar* (os quatro livros com a caixa, foto de estúdio), *Box
+  Jogos Vorazes* branco (a caixa inteira, com "Edição Comemorativa") e *Box Os
+  Instrumentos Mortais* (só a caixa de luxo da Galera com os seis livros, no lugar da
+  montagem da editora com o pôster atrás).
 - **Descrições reescritas**: o *Sobre* de cada anúncio agora abre com o gancho da
   história e diz por que vale ter aquele livro ou conjunto, com o detalhe da edição. O
   *Para quem* é próprio de cada série, sem as frases genéricas repetidas. *Destaque*
